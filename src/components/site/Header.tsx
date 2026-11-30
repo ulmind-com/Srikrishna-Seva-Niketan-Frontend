@@ -2,21 +2,18 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { settingsQ } from "@/lib/api/queries";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { CalendarDays, Menu, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
   { to: "/services", label: "Services" },
   { to: "/medical-equipment", label: "Equipment" },
-  { to: "/faq", label: "FAQs" },
-  { to: "/blogs", label: "Blogs" },
-  { to: "/careers", label: "Careers" },
-  { to: "/contact", label: "Contact Us" },
+  { to: "/about", label: "About Us" },
+  { to: "/blogs", label: "Blog" },
+  { to: "/contact", label: "Contact" },
 ] as const;
-
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -26,143 +23,141 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // "scrolled" flips once the header has scrolled past the page's hero, so the
-  // pill can switch from floating-over-hero styling to solid-on-content styling.
   useEffect(() => {
-    const compute = () => {
-      const hero =
-        document.getElementById("hero-section") ||
-        document.querySelector<HTMLElement>("main section");
-      const threshold = hero ? hero.offsetHeight - 96 : window.innerHeight * 0.4;
-      setScrolled(window.scrollY > threshold);
-    };
-    compute();
-    window.addEventListener("scroll", compute, { passive: true });
-    window.addEventListener("resize", compute);
-    return () => {
-      window.removeEventListener("scroll", compute);
-      window.removeEventListener("resize", compute);
-    };
-  }, [pathname]);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const isHome = pathname === "/";
-  const isAbout = pathname === "/about";
-  const isEquipment = pathname === "/equipment";
-  const isFaq = pathname === "/faq";
-  const isBlogs = pathname.startsWith("/blogs");
-  const isBooking = pathname === "/booking";
-  const onDarkHero = !isAbout && !isEquipment && !isFaq && !isBlogs && !isBooking && !scrolled;
-  const overlay = isHome && !scrolled;
+  const rawName = settings?.website_name;
+  const brandName =
+    !rawName || rawName.toLowerCase().includes("nupun")
+      ? "Srikrishna Seva Niketan"
+      : rawName;
 
   return (
-    <header className={cn("z-50 inset-x-0", overlay ? "absolute top-4" : "fixed top-4")}>
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full transition-all duration-300",
+        scrolled
+          ? "bg-white/95 backdrop-blur-md border-b border-[#e2f0e9] shadow-[0_6px_24px_-12px_rgba(6,122,88,0.16)]"
+          : "bg-white/90 backdrop-blur-md border-b border-[#e8f4ee]"
+      )}
+    >
       <div className="container-x">
-        <div
-          className={cn(
-            "relative overflow-hidden flex h-16 items-center justify-between gap-4 rounded-full pl-3 pr-3 lg:h-[68px] lg:pl-6 lg:pr-2",
-            "backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-300",
-            "shadow-[0_20px_50px_-20px_rgba(15,80,80,0.35)]",
-            onDarkHero
-              ? "bg-white/10 border border-white/25"
-              : "bg-white/90 border border-border/40",
-          )}
-        >
-          <div
-            className={cn(
-              "pointer-events-none absolute inset-x-0 top-0 h-1/2 rounded-full bg-gradient-to-b to-transparent",
-              onDarkHero ? "from-white/15" : "from-white/60",
-            )}
-          />
-          <Link to="/" className="relative flex items-center shrink-0 transition-transform duration-200 hover:scale-105">
+        <div className="flex h-[70px] items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 shrink-0 group"
+          >
             <img
               src="/logo.png"
-              alt={(!settings?.website_name || settings.website_name.toLowerCase().includes("nupun")) ? "Srikrishna Seva Niketan" : settings.website_name}
-              className="h-12 sm:h-14 lg:h-[56px] w-auto object-contain filter drop-shadow-sm"
+              alt={brandName}
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-contain transition-transform duration-200 group-hover:scale-105"
             />
+            <div className="flex flex-col leading-tight">
+              <span className="font-display text-[15px] sm:text-[17px] font-bold tracking-tight text-[#066d4f]">
+                {brandName}
+              </span>
+              <span className="text-[11px] font-medium text-[#647d75] hidden sm:block">
+                Home Healthcare &amp; Nursing
+              </span>
+            </div>
           </Link>
 
-          <nav className="relative hidden lg:flex items-center gap-8">
+          {/* Center Navigation */}
+          <nav className="hidden lg:flex items-center gap-7">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
                 activeProps={{
-                  className: onDarkHero ? "text-white font-semibold" : "text-accent font-semibold",
+                  className:
+                    "text-[#067a58] font-semibold relative after:content-[''] after:absolute after:-bottom-1 after:inset-x-0 after:h-[2px] after:rounded-full after:bg-[#067a58]",
                 }}
-                inactiveProps={{ className: onDarkHero ? "text-white/75" : "text-foreground/70" }}
-                className={cn(
-                  "text-sm uppercase tracking-wider transition-colors hover:text-primary",
-                )}
+                inactiveProps={{
+                  className: "text-[#354c45] hover:text-[#067a58] font-medium",
+                }}
+                className="text-[14px] transition-colors py-1"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="relative flex items-center gap-2">
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/services"
+              aria-label="Browse services"
+              className="hidden sm:grid h-9 w-9 place-items-center rounded-full border border-[#dfeee6] bg-[#f4fbf8] text-[#28453c] hover:bg-[#e5f6ee] hover:text-[#067a58] transition-colors"
+            >
+              <Search className="h-4 w-4" />
+            </Link>
+
             <Link
               to="/booking"
-              className={cn(
-                "hidden sm:inline-flex h-[32px] sm:h-10 items-center justify-center rounded-full px-4 sm:px-5 text-[11px] xs:text-[12px] sm:text-sm font-semibold tracking-wide transition-all hover:scale-105",
-                onDarkHero
-                  ? "bg-white text-primary hover:bg-white/90"
-                  : "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-sm hover:opacity-90",
-              )}
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#067a58] hover:bg-[#056046] px-4 sm:px-5 text-xs sm:text-[13.5px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(6,122,88,0.5)] transition-all hover:-translate-y-0.5"
             >
-              <span className="flex items-center gap-1.5 sm:hidden">
-                Book Trusted Care <ArrowRight className="h-3 w-3" />
-              </span>
-              <span className="hidden sm:inline">Book Appointment</span>
+              <span>Book Appointment</span>
+              <CalendarDays className="h-4 w-4 shrink-0 hidden sm:inline" />
             </Link>
 
             <button
-              onClick={() => setOpen(!open)}
-              className={cn(
-                "p-2 -mr-2 rounded-full lg:hidden",
-                onDarkHero ? "text-white hover:bg-white/10" : "text-foreground hover:bg-white/50",
-              )}
+              onClick={() => setOpen((v) => !v)}
+              className="grid h-9 w-9 place-items-center rounded-full border border-[#e1efe8] text-[#10241d] hover:bg-[#effaf5] lg:hidden"
               aria-label="Toggle menu"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
-
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -15, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -15, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:hidden mt-2 rounded-3xl bg-white/90 backdrop-blur-3xl backdrop-saturate-150 border border-border/40 shadow-[0_20px_50px_-20px_rgba(15,80,80,0.35)] origin-top overflow-hidden"
-            >
-              <div className="py-3 px-3 grid gap-1">
-                {NAV.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    activeOptions={{ exact: item.to === "/" }}
-                    activeProps={{ className: "bg-primary-soft text-accent" }}
-                    className="rounded-xl px-4 py-3 text-base font-medium text-foreground/80"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <Link
-                  to="/booking"
-                  onClick={() => setOpen(false)}
-                  className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
-                >
-                  Book Appointment
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22 }}
+            className="lg:hidden border-t border-[#e5f1eb] bg-white overflow-hidden"
+          >
+            <div className="container-x py-3 grid gap-1">
+              {NAV.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  activeOptions={{ exact: item.to === "/" }}
+                  activeProps={{ className: "bg-[#e7f8f0] text-[#067a58] font-semibold" }}
+                  className="rounded-xl px-4 py-2.5 text-[15px] font-medium text-[#2c433c] hover:bg-[#f2fbf7]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                to="/careers"
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-4 py-2.5 text-[15px] font-medium text-[#2c433c] hover:bg-[#f2fbf7]"
+              >
+                Careers
+              </Link>
+              <Link
+                to="/faq"
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-4 py-2.5 text-[15px] font-medium text-[#2c433c] hover:bg-[#f2fbf7]"
+              >
+                FAQs
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

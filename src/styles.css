@@ -41,8 +41,9 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Clash Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Clash Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
 
   --shadow-elegant: 0 30px 80px -30px color-mix(in oklab, var(--accent) 25%, transparent);
   --shadow-soft: 0 10px 40px -12px color-mix(in oklab, var(--accent) 18%, transparent);
@@ -57,36 +58,36 @@
 
   --background: #ffffff;
   --surface: #ffffff;
-  --foreground: #0f2427;
-  --dark: #071719;
+  --foreground: #0f241d;
+  --dark: #052e22;
 
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
 
-  /* Deep Teal matching client image */
-  --primary: #07646d;
+  /* Healthcare Emerald-Teal palette matching target CareWell aesthetic */
+  --primary: #067a58;
   --primary-foreground: #ffffff;
-  --primary-soft: #e0f2f4;
+  --primary-soft: #e7f8f0;
 
-  /* Light Blue / Soft Teal */
-  --secondary: #eaf6f8;
-  --secondary-foreground: #044349;
+  /* Soft Mint Surface */
+  --secondary: #effaf5;
+  --secondary-foreground: #05553d;
 
-  /* Accent matching the teal family */
-  --accent: #0c8c99;
+  /* Accent Emerald */
+  --accent: #0f9d73;
   --accent-foreground: #ffffff;
 
-  --muted: #f4f9f9;
-  --muted-foreground: #6b8487;
+  --muted: #f2fbf7;
+  --muted-foreground: #5f746d;
 
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #07646d;
+  --border: #e1efe8;
+  --input: #dcebe3;
+  --ring: #067a58;
 
   --chart-1: oklch(0.72 0.11 190);
   --chart-2: oklch(0.65 0.12 215);
