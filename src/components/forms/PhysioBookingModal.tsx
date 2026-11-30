@@ -25,7 +25,7 @@ const physioFormSchema = z.object({
   contact_phone: z.string().min(7, "Enter a valid phone number"),
   city: z.string().min(1, "Select a city"),
   service_name: z.string().min(1, "Select a service"),
-  payment_type: z.enum(["prepaid", "postpaid"]).default("prepaid"),
+  payment_type: z.enum(["prepaid", "postpaid"]),
   patient_condition: z.string().optional(),
 });
 
@@ -205,7 +205,7 @@ export function PhysioBookingModal({
                   </p>
                 </div>
 
-                <form onSubmit={form.handleSubmit((v) => mut.mutate(v))} className="space-y-4">
+                <form onSubmit={form.handleSubmit((v) => mut.mutate(v as PhysioFormValues))} className="space-y-4">
                   {/* Patient Name */}
                   <div>
                     <input
