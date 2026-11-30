@@ -40,8 +40,8 @@ export function HomeLocationSection() {
     <section className="bg-white pb-16 lg:pb-20">
       <div className="container-x">
         <div className="grid gap-6 lg:grid-cols-12 items-stretch">
-          {/* Left Mint-Emerald Location Info Card matching screenshot */}
-          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#37be93] via-[#27ad82] to-[#138f68] p-7 sm:p-8 text-white shadow-[0_18px_40px_-20px_rgba(19,143,104,0.45)] flex flex-col justify-center">
+          {/* Left Royal Blue Location Info Card */}
+          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#2377d0] via-[#155db0] to-[#0b4a8b] p-7 sm:p-8 text-white shadow-[0_18px_40px_-20px_rgba(11,74,139,0.48)] flex flex-col justify-center">
             <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-white/20">
                 <MapPin className="h-5 w-5 text-white" />
@@ -81,7 +81,7 @@ export function HomeLocationSection() {
           </div>
 
           {/* Right Map Card with Floating Address Popup */}
-          <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[310px] overflow-hidden rounded-3xl border border-[#dceee4] bg-[#eef7f3] shadow-sm">
+          <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[310px] overflow-hidden rounded-3xl border border-[#dce8f6] bg-[#eef5fe] shadow-sm">
             <iframe
               title={`${brandName} Location Map`}
               src={embedUrl}
@@ -90,20 +90,19 @@ export function HomeLocationSection() {
               referrerPolicy="no-referrer-when-downgrade"
             />
 
-            {/* Floating White Map Marker Info Card */}
             <div className="relative z-10 pointer-events-none flex h-full items-end sm:items-center justify-center p-4">
-              <div className="pointer-events-auto rounded-2xl border border-[#dceee4] bg-white/95 backdrop-blur-md px-5 py-3.5 shadow-lg max-w-xs text-center">
-                <div className="font-display text-sm font-bold text-[#10241d]">
+              <div className="pointer-events-auto rounded-2xl border border-[#dce8f6] bg-white/95 backdrop-blur-md px-5 py-3.5 shadow-lg max-w-xs text-center">
+                <div className="font-display text-sm font-bold text-[#0f2238]">
                   {brandName}
                 </div>
-                <p className="mt-1 text-xs text-[#5f746d] line-clamp-2">
+                <p className="mt-1 text-xs text-[#576b82] line-clamp-2">
                   {address}
                 </p>
                 <a
                   href={mapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#067a58] hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#0b4a8b] hover:underline"
                 >
                   <span>Open in Maps</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

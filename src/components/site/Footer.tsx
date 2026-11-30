@@ -70,7 +70,7 @@ export function Footer() {
     settings?.address || "Salt Lake, Sector V & Park Street, Kolkata 700012";
 
   return (
-    <footer className="bg-white border-t border-[#e2f0e9]">
+    <footer className="bg-white border-t border-[#dce8f6]">
       <div className="container-x py-12 lg:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
@@ -82,15 +82,15 @@ export function Footer() {
                 className="h-11 w-11 rounded-xl object-contain"
               />
               <div>
-                <div className="font-display text-lg font-bold text-[#066d4f]">
+                <div className="font-display text-lg font-bold text-[#0b4a8b]">
                   {name}
                 </div>
-                <div className="text-xs text-[#647d75]">
+                <div className="text-xs text-[#576b82]">
                   Home Healthcare &amp; Nursing
                 </div>
               </div>
             </Link>
-            <p className="text-sm text-[#5f746d] leading-relaxed max-w-xs">
+            <p className="text-sm text-[#576b82] leading-relaxed max-w-xs">
               {settings?.footer_description ||
                 "Compassionate care. Healthier lives at home — verified nurses, therapists and hospital-grade support."}
             </p>
@@ -98,13 +98,13 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-[#10241d] mb-4">Quick Links</h3>
+            <h3 className="text-sm font-bold text-[#0f2238] mb-4">Quick Links</h3>
             <ul className="space-y-2.5">
               {QUICK_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-sm text-[#5f746d] hover:text-[#067a58] transition-colors"
+                    className="text-sm text-[#576b82] hover:text-[#0b4a8b] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -115,13 +115,13 @@ export function Footer() {
 
           {/* Our Services */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-[#10241d] mb-4">Our Services</h3>
+            <h3 className="text-sm font-bold text-[#0f2238] mb-4">Our Services</h3>
             <ul className="space-y-2.5">
               {serviceLinks.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-sm text-[#5f746d] hover:text-[#067a58] transition-colors"
+                    className="text-sm text-[#576b82] hover:text-[#0b4a8b] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -132,23 +132,23 @@ export function Footer() {
 
           {/* Get in Touch */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-sm font-bold text-[#10241d] mb-4">Get in Touch</h3>
+            <h3 className="text-sm font-bold text-[#0f2238] mb-4">Get in Touch</h3>
             <a
               href={`tel:${phone.replace(/\s+/g, "")}`}
-              className="flex items-start gap-2.5 text-sm text-[#5f746d] hover:text-[#067a58]"
+              className="flex items-start gap-2.5 text-sm text-[#576b82] hover:text-[#0b4a8b]"
             >
-              <Phone className="h-4 w-4 text-[#067a58] shrink-0 mt-0.5" />
+              <Phone className="h-4 w-4 text-[#0b4a8b] shrink-0 mt-0.5" />
               <span>{phone}</span>
             </a>
             <a
               href={`mailto:${email}`}
-              className="flex items-start gap-2.5 text-sm text-[#5f746d] hover:text-[#067a58]"
+              className="flex items-start gap-2.5 text-sm text-[#576b82] hover:text-[#0b4a8b]"
             >
-              <Mail className="h-4 w-4 text-[#067a58] shrink-0 mt-0.5" />
+              <Mail className="h-4 w-4 text-[#0b4a8b] shrink-0 mt-0.5" />
               <span className="break-all">{email}</span>
             </a>
-            <div className="flex items-start gap-2.5 text-sm text-[#5f746d]">
-              <MapPin className="h-4 w-4 text-[#067a58] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 text-sm text-[#576b82]">
+              <MapPin className="h-4 w-4 text-[#0b4a8b] shrink-0 mt-0.5" />
               <span>{address}</span>
             </div>
 
@@ -162,30 +162,38 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Emerald Bar */}
-      <div className="bg-[#066348] text-white">
-        <div className="container-x py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/90">
-          <div>
-            &copy; {new Date().getFullYear()} {name}. All rights reserved.
-          </div>
-          <div className="flex items-center gap-4">
+      {/* Bottom Royal Blue Bar with Designed & Developed by Ulmind */}
+      <div className="bg-[#083a6e] text-white">
+        <div className="container-x py-4 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] text-white/90">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <span>
+              &copy; {new Date().getFullYear()} {name}. All Rights Reserved.
+            </span>
+            <span className="text-white/35">|</span>
             <Link to="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <span className="text-white/40">|</span>
+            <span className="text-white/35">|</span>
             <Link to="/terms" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
-            <span className="text-white/40 hidden sm:inline">|</span>
-            <a
-              href="https://www.ulmind.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline text-white/85 hover:text-white transition-colors"
-            >
-              Crafted by Ulmind
-            </a>
           </div>
+
+          <a
+            href="https://www.ulmind.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 font-medium text-white/95"
+          >
+            <span className="opacity-85 transition-opacity group-hover:opacity-100">
+              Designed and Developed by
+            </span>
+            <img
+              src="/assets/ulmind.webp"
+              alt="Ulmind"
+              className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105"
+            />
+          </a>
         </div>
       </div>
     </footer>
@@ -207,7 +215,7 @@ function SocialBtn({
       target={href ? "_blank" : undefined}
       rel={href ? "noopener noreferrer" : undefined}
       aria-label={label}
-      className="grid h-8 w-8 place-items-center rounded-lg bg-[#e7f8f0] text-[#067a58] hover:bg-[#067a58] hover:text-white transition-colors"
+      className="grid h-8 w-8 place-items-center rounded-lg bg-[#e7f1fc] text-[#0b4a8b] hover:bg-[#0b4a8b] hover:text-white transition-colors"
     >
       <Icon className="h-3.5 w-3.5" />
     </a>

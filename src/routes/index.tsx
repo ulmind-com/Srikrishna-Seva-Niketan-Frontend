@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CareHeroSection } from "@/components/site/CareHeroSection";
+import { CategoryStripSection } from "@/components/site/CategoryStripSection";
 import { AboutClinicSection } from "@/components/site/AboutClinicSection";
 import { ExpertNursesSection } from "@/components/site/ExpertNursesSection";
 import { HomeServicesShowcase } from "@/components/site/HomeServicesShowcase";
@@ -43,6 +44,7 @@ function Home() {
   return (
     <>
       <CareHeroSection />
+      <CategoryStripSection />
       <AboutClinicSection />
       <ExpertNursesSection />
       <HomeServicesShowcase />

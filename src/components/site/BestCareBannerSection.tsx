@@ -22,8 +22,8 @@ export function BestCareBannerSection() {
   return (
     <section className="bg-white py-6 lg:py-10">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#076e50] via-[#066348] to-[#044e39] text-white shadow-[0_24px_60px_-24px_rgba(6,122,88,0.45)]">
-          {/* Organic Wave SVG Shapes on the Left behind the Nurse Cutout */}
+        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0d4d91] via-[#0a3f78] to-[#062a54] text-white shadow-[0_24px_60px_-24px_rgba(11,74,139,0.5)]">
+          {/* Organic Wave SVG Shapes on the Left behind Nurse Cutout */}
           <svg
             className="pointer-events-none absolute inset-y-0 left-0 h-full w-full md:w-[58%]"
             viewBox="0 0 680 340"
@@ -32,25 +32,24 @@ export function BestCareBannerSection() {
           >
             <path
               d="M0 0 H390 C350 90, 320 215, 250 340 H0 Z"
-              fill="#199e75"
-              fillOpacity="0.55"
+              fill="#1b74ce"
+              fillOpacity="0.52"
             />
             <path
               d="M0 70 C110 55, 195 110, 240 215 C270 285, 290 320, 315 340 H0 Z"
-              fill="#35c295"
-              fillOpacity="0.45"
+              fill="#3d96ec"
+              fillOpacity="0.42"
             />
             <circle
               cx="85"
               cy="285"
               r="110"
-              fill="#4dd6aa"
-              fillOpacity="0.28"
+              fill="#6cb4f7"
+              fillOpacity="0.26"
             />
           </svg>
 
           <div className="relative z-10 grid items-center gap-8 px-6 pt-8 pb-8 sm:px-10 lg:grid-cols-12 lg:py-0">
-            {/* Left Portrait Cutout */}
             <div className="lg:col-span-4 flex items-end justify-center lg:justify-start self-end">
               <img
                 src="/assets/redesign/nurse-2-cutout.png"
@@ -59,7 +58,6 @@ export function BestCareBannerSection() {
               />
             </div>
 
-            {/* Middle Text & CTA */}
             <div className="lg:col-span-4 lg:py-10 text-center lg:text-left">
               <h2 className="font-display text-2xl sm:text-[30px] font-extrabold leading-[1.18] text-white">
                 {settings?.cta_title || "Choose Best Care for Your Health"}
@@ -71,7 +69,7 @@ export function BestCareBannerSection() {
               <div className="mt-6">
                 <Link
                   to="/booking"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-white hover:bg-[#effaf5] px-6 text-xs sm:text-sm font-bold text-[#066348] shadow-md transition-all hover:-translate-y-0.5"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-white hover:bg-[#eff6ff] px-6 text-xs sm:text-sm font-bold text-[#0b4a8b] shadow-md transition-all hover:-translate-y-0.5"
                 >
                   <span>Book an Appointment</span>
                   <ArrowRight className="h-4 w-4" />
@@ -79,7 +77,6 @@ export function BestCareBannerSection() {
               </div>
             </div>
 
-            {/* Right 4 Features */}
             <div className="lg:col-span-4 lg:py-8 space-y-3.5">
               {FEATURES.map((feat) => {
                 const Icon = feat.icon;

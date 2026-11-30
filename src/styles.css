@@ -66,28 +66,28 @@
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
 
-  /* Healthcare Emerald-Teal palette matching target CareWell aesthetic */
-  --primary: #067a58;
+  /* Healthcare Deep Royal Blue palette matching brand logo */
+  --primary: #0b4a8b;
   --primary-foreground: #ffffff;
-  --primary-soft: #e7f8f0;
+  --primary-soft: #e7f1fc;
 
-  /* Soft Mint Surface */
-  --secondary: #effaf5;
-  --secondary-foreground: #05553d;
+  /* Soft Ice-Blue Surface */
+  --secondary: #f0f6ff;
+  --secondary-foreground: #083566;
 
-  /* Accent Emerald */
-  --accent: #0f9d73;
+  /* Accent Royal Blue */
+  --accent: #1668b8;
   --accent-foreground: #ffffff;
 
-  --muted: #f2fbf7;
-  --muted-foreground: #5f746d;
+  --muted: #f2f7fd;
+  --muted-foreground: #576b82;
 
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --border: #e1efe8;
-  --input: #dcebe3;
-  --ring: #067a58;
+  --border: #dce8f6;
+  --input: #d4e3f3;
+  --ring: #0b4a8b;
 
   --chart-1: oklch(0.72 0.11 190);
   --chart-2: oklch(0.65 0.12 215);

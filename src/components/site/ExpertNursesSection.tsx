@@ -83,7 +83,7 @@ const DEFAULT_NURSES: StaffMember[] = [
 ];
 
 export function ExpertNursesSection() {
-  const { data } = useQuery(staffQ({ limit: 12 }));
+  const { data } = useQuery(staffQ({ limit: 50 }));
   const [selectedNurse, setSelectedNurse] = useState<StaffMember | null>(null);
 
   const items =
@@ -101,11 +101,11 @@ export function ExpertNursesSection() {
   return (
     <section
       id="nurses"
-      className="relative overflow-hidden bg-[#effaf5] py-16 lg:py-20"
+      className="relative overflow-hidden bg-[#eef5fe] py-16 lg:py-20"
     >
-      {/* Subtle Organic Corner SVG Shapes matching screenshot */}
+      {/* Organic Blue Corner SVG Shapes */}
       <svg
-        className="pointer-events-none absolute -top-20 -left-16 h-64 w-64 text-[#d6f2e4]"
+        className="pointer-events-none absolute -top-20 -left-16 h-64 w-64 text-[#d5e7fc]"
         viewBox="0 0 240 240"
         fill="currentColor"
         aria-hidden
@@ -113,7 +113,7 @@ export function ExpertNursesSection() {
         <path d="M50,15 C120,-10 210,35 220,115 C230,195 150,235 80,215 C10,195 -10,115 15,55 Z" />
       </svg>
       <svg
-        className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 text-[#d6f2e4]"
+        className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 text-[#d5e7fc]"
         viewBox="0 0 240 240"
         fill="currentColor"
         aria-hidden
@@ -125,12 +125,12 @@ export function ExpertNursesSection() {
         <div className="grid gap-8 lg:grid-cols-12 items-center">
           {/* Left Header + Controls */}
           <div className="lg:col-span-3 space-y-4">
-            <h2 className="font-display text-3xl sm:text-[34px] font-extrabold leading-[1.15] text-[#10241d]">
+            <h2 className="font-display text-3xl sm:text-[34px] font-extrabold leading-[1.15] text-[#0f2238]">
               Meet Our
               <br />
-              <span className="text-[#067a58]">Expert Nurses</span>
+              <span className="text-[#0b4a8b]">Expert Nurses</span>
             </h2>
-            <p className="text-sm leading-relaxed text-[#526861]">
+            <p className="text-sm leading-relaxed text-[#4f647d]">
               Our team of verified and compassionate nurses &amp; caregivers is
               here to provide hospital-grade home care, every step of the way.
             </p>
@@ -139,7 +139,7 @@ export function ExpertNursesSection() {
                 type="button"
                 onClick={scrollPrev}
                 aria-label="Previous nurses"
-                className="grid h-10 w-10 place-items-center rounded-full border border-[#d6ebe0] bg-white text-[#10241d] shadow-xs hover:bg-[#067a58] hover:text-white hover:border-[#067a58] transition-colors"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#cfe1f6] bg-white text-[#0f2238] shadow-xs hover:bg-[#0b4a8b] hover:text-white hover:border-[#0b4a8b] transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -147,14 +147,14 @@ export function ExpertNursesSection() {
                 type="button"
                 onClick={scrollNext}
                 aria-label="Next nurses"
-                className="grid h-10 w-10 place-items-center rounded-full border border-[#d6ebe0] bg-white text-[#10241d] shadow-xs hover:bg-[#067a58] hover:text-white hover:border-[#067a58] transition-colors"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#cfe1f6] bg-white text-[#0f2238] shadow-xs hover:bg-[#0b4a8b] hover:text-white hover:border-[#0b4a8b] transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {/* Right Carousel of Nurse Cards */}
+          {/* Right Carousel of Nurse Cards (Live from Admin Panel Our Staff) */}
           <div className="lg:col-span-9 min-w-0">
             <div className="overflow-hidden" ref={emblaRef}>
               <div className="flex -ml-4">
@@ -169,9 +169,8 @@ export function ExpertNursesSection() {
                       key={nurse.id}
                       className="min-w-0 flex-[0_0_82%] sm:flex-[0_0_46%] md:flex-[0_0_32%] xl:flex-[0_0_25%] pl-4"
                     >
-                      <div className="group flex h-full flex-col rounded-2xl border border-[#e0efe8] bg-white p-3.5 shadow-[0_10px_28px_-14px_rgba(6,122,88,0.16)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                        {/* Square Portrait */}
-                        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#f1f6f4]">
+                      <div className="group flex h-full flex-col rounded-2xl border border-[#dce8f6] bg-white p-3.5 shadow-[0_10px_28px_-14px_rgba(11,74,139,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#f1f6fd]">
                           <img
                             src={photo}
                             alt={nurse.name}
@@ -179,25 +178,24 @@ export function ExpertNursesSection() {
                           />
                         </div>
 
-                        {/* Nurse Details */}
                         <div className="mt-3.5 flex flex-1 flex-col items-center text-center">
-                          <h3 className="text-[15px] font-bold text-[#10241d] leading-snug">
+                          <h3 className="text-[15px] font-bold text-[#0f2238] leading-snug">
                             {nurse.name}
                           </h3>
-                          <p className="mt-0.5 text-xs font-semibold text-[#067a58]">
+                          <p className="mt-0.5 text-xs font-semibold text-[#0b4a8b]">
                             {nurse.service_label || nurse.category || "Registered Nurse"}
                           </p>
 
-                          <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-[#5f746d]">
-                            <Clock className="h-3.5 w-3.5 text-[#067a58]" />
+                          <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-[#576b82]">
+                            <Clock className="h-3.5 w-3.5 text-[#0b4a8b]" />
                             <span>
-                              {nurse.experience || "Certified Care Team"}
+                              {nurse.experience || nurse.category || "Certified Care Team"}
                             </span>
                             {nurse.rating ? (
                               <>
                                 <span>·</span>
                                 <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                                <span className="font-semibold text-[#10241d]">
+                                <span className="font-semibold text-[#0f2238]">
                                   {nurse.rating}
                                 </span>
                               </>
@@ -207,7 +205,7 @@ export function ExpertNursesSection() {
                           <button
                             type="button"
                             onClick={() => setSelectedNurse(nurse)}
-                            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#d6ebe0] bg-[#f7fcfa] hover:bg-[#067a58] hover:text-white hover:border-[#067a58] py-2 px-3 text-xs font-semibold text-[#067a58] transition-colors"
+                            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#d4e3f5] bg-[#f5f9ff] hover:bg-[#0b4a8b] hover:text-white hover:border-[#0b4a8b] py-2 px-3 text-xs font-semibold text-[#0b4a8b] transition-colors"
                           >
                             <span>View Profile</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -226,20 +224,20 @@ export function ExpertNursesSection() {
       {/* Quick Nurse Profile Modal */}
       {selectedNurse && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/55 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 grid place-items-center bg-slate-950/55 backdrop-blur-xs p-4"
           onClick={() => setSelectedNurse(null)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-[#e0efe8]"
+            className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-[#dce8f6]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedNurse(null)}
               aria-label="Close"
-              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-[#f2fbf7] text-[#354c45] hover:bg-[#e0f2e8]"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-[#f0f6ff] text-[#334960] hover:bg-[#dcebff]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -250,22 +248,22 @@ export function ExpertNursesSection() {
                   imgUrl(selectedNurse.photo) || "/assets/redesign/nurse-1.jpg"
                 }
                 alt={selectedNurse.name}
-                className="h-20 w-20 rounded-2xl object-cover object-top border border-[#e0efe8]"
+                className="h-20 w-20 rounded-2xl object-cover object-top border border-[#dce8f6]"
               />
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f8f0] px-2.5 py-0.5 text-[11px] font-semibold text-[#067a58]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#e7f1fc] px-2.5 py-0.5 text-[11px] font-semibold text-[#0b4a8b]">
                   <ShieldCheck className="h-3 w-3" /> Verified Caregiver
                 </span>
-                <h3 className="mt-1.5 font-display text-lg font-bold text-[#10241d]">
+                <h3 className="mt-1.5 font-display text-lg font-bold text-[#0f2238]">
                   {selectedNurse.name}
                 </h3>
-                <p className="text-xs font-medium text-[#067a58]">
+                <p className="text-xs font-medium text-[#0b4a8b]">
                   {selectedNurse.service_label || selectedNurse.category}
                 </p>
               </div>
             </div>
 
-            <p className="mt-4 text-sm text-[#526861] leading-relaxed">
+            <p className="mt-4 text-sm text-[#4f647d] leading-relaxed">
               {selectedNurse.bio ||
                 "Background-verified, clinically trained nurse dedicated to providing attentive, round-the-clock care at home."}
             </p>
@@ -273,27 +271,27 @@ export function ExpertNursesSection() {
             {(selectedNurse.price_7_days ||
               selectedNurse.price_15_days ||
               selectedNurse.price_30_days) && (
-              <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-[#f3fbf7] p-3 text-center">
+              <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-[#f1f6fd] p-3 text-center">
                 {selectedNurse.price_7_days && (
                   <div>
-                    <div className="text-[11px] text-[#5f746d]">7 Days</div>
-                    <div className="font-bold text-sm text-[#10241d]">
+                    <div className="text-[11px] text-[#576b82]">7 Days</div>
+                    <div className="font-bold text-sm text-[#0f2238]">
                       &#8377;{selectedNurse.price_7_days.toLocaleString("en-IN")}
                     </div>
                   </div>
                 )}
                 {selectedNurse.price_15_days && (
                   <div>
-                    <div className="text-[11px] text-[#5f746d]">15 Days</div>
-                    <div className="font-bold text-sm text-[#10241d]">
+                    <div className="text-[11px] text-[#576b82]">15 Days</div>
+                    <div className="font-bold text-sm text-[#0f2238]">
                       &#8377;{selectedNurse.price_15_days.toLocaleString("en-IN")}
                     </div>
                   </div>
                 )}
                 {selectedNurse.price_30_days && (
                   <div>
-                    <div className="text-[11px] text-[#5f746d]">30 Days</div>
-                    <div className="font-bold text-sm text-[#067a58]">
+                    <div className="text-[11px] text-[#576b82]">30 Days</div>
+                    <div className="font-bold text-sm text-[#0b4a8b]">
                       &#8377;{selectedNurse.price_30_days.toLocaleString("en-IN")}
                     </div>
                   </div>
@@ -304,7 +302,7 @@ export function ExpertNursesSection() {
             <div className="mt-5 flex gap-2.5">
               <Link
                 to="/booking"
-                className="flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#067a58] hover:bg-[#056046] text-sm font-semibold text-white transition-colors"
+                className="flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0b4a8b] hover:bg-[#08376b] text-sm font-semibold text-white transition-colors"
               >
                 <span>Book Care Now</span>
                 <ArrowRight className="h-4 w-4" />

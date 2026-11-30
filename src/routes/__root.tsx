@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Srikrishna Seva Niketan" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#067a58" },
+      { name: "theme-color", content: "#0b4a8b" },
       {
         property: "og:title",
         content: "Srikrishna Seva Niketan — Healthcare & Nursing Services",

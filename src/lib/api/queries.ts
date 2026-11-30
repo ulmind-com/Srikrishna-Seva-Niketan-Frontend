@@ -18,6 +18,7 @@ import type {
 } from "./types";
 
 const FIVE_MIN = 5 * 60 * 1000;
+const LIVE_FRESH = 15 * 1000;
 
 export const servicesQ = (params: { limit?: number; featured?: boolean } = {}) =>
   queryOptions({
@@ -40,7 +41,7 @@ export const categoriesQ = (params: { limit?: number } = {}) =>
         { page_size: params.limit ?? 24 },
         signal,
       ),
-    staleTime: FIVE_MIN,
+    staleTime: LIVE_FRESH,
   });
 
 export const serviceBySlugQ = (slug: string) =>
@@ -93,7 +94,7 @@ export const testimonialsQ = (params: { limit?: number } = {}) =>
     queryKey: ["testimonials", params],
     queryFn: ({ signal }) =>
       api.get<Paginated<Testimonial>>("/testimonials", { page_size: params.limit ?? 24 }, signal),
-    staleTime: FIVE_MIN,
+    staleTime: LIVE_FRESH,
   });
 
 export const faqsQ = (params: { limit?: number } = {}) =>
@@ -123,7 +124,7 @@ export const settingsQ = () =>
   queryOptions({
     queryKey: ["settings"],
     queryFn: ({ signal }) => api.get<Settings>("/settings", undefined, signal),
-    staleTime: FIVE_MIN,
+    staleTime: LIVE_FRESH,
   });
 
 export const socialQ = () =>
@@ -157,7 +158,7 @@ export const staffQ = (params: { limit?: number; category?: string } = {}) =>
         { page_size: params.limit ?? 50, is_active: true, category: params.category },
         signal,
       ),
-    staleTime: FIVE_MIN,
+    staleTime: LIVE_FRESH,
   });
 
 export const infectionControlQ = () =>

@@ -34,15 +34,14 @@ export function CareHeroSection() {
     settings?.hero_description ||
     "At Srikrishna Seva Niketan, we provide comprehensive home healthcare and nursing services with compassion, clinical expertise, and hospital-grade support to keep you and your loved ones safe.";
 
-  // Split headline neatly to highlight the final two words in emerald like the design
   const words = headline.trim().split(/\s+/);
   const splitIdx = Math.max(1, words.length - 2);
   const leadWords = words.slice(0, splitIdx).join(" ");
   const accentWords = words.slice(splitIdx).join(" ");
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#f2fbf7] via-[#e4f7ee] to-[#cff0e0]">
-      {/* Organic SVG Background Shapes matching CareWell Hero */}
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#f3f8ff] via-[#e7f1fe] to-[#d5e7fc]">
+      {/* Organic SVG Background Shapes in Premium Logo Blue */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full"
         viewBox="0 0 1440 620"
@@ -50,29 +49,25 @@ export function CareHeroSection() {
         aria-hidden
       >
         <defs>
-          <linearGradient id="heroBlobGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6be1b5" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#1ca87d" stopOpacity="0.32" />
+          <linearGradient id="heroBlueBlobGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#72b6f6" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#1668b8" stopOpacity="0.34" />
           </linearGradient>
         </defs>
-        {/* Top-left subtle soft glow */}
-        <circle cx="110" cy="80" r="190" fill="#b8f3da" fillOpacity="0.45" />
-        {/* Organic sweeping wave behind the nurse on the right */}
+        <circle cx="110" cy="80" r="190" fill="#c7e0fc" fillOpacity="0.55" />
         <path
           d="M780 620 C760 460, 845 310, 1020 265 C1190 222, 1340 140, 1440 60 L1440 620 Z"
-          fill="url(#heroBlobGrad)"
+          fill="url(#heroBlueBlobGrad)"
         />
-        {/* Crisp secondary curved mint accent shape */}
         <path
           d="M950 620 C990 480, 1140 390, 1320 400 C1380 404, 1420 385, 1440 365 L1440 620 Z"
-          fill="#2ec191"
-          fillOpacity="0.34"
+          fill="#2d83d6"
+          fillOpacity="0.32"
         />
-        {/* Floating bottom-right organic pill blob */}
         <path
           d="M1210 560 C1230 485, 1315 445, 1390 470 C1435 485, 1465 545, 1440 620 L1190 620 Z"
-          fill="#0b8c66"
-          fillOpacity="0.32"
+          fill="#0b4a8b"
+          fillOpacity="0.30"
         />
       </svg>
 
@@ -80,23 +75,23 @@ export function CareHeroSection() {
         <div className="grid items-center gap-8 lg:grid-cols-12">
           {/* Left Text Column */}
           <div className="lg:col-span-6 pb-8 lg:pb-14">
-            <span className="inline-flex items-center rounded-full border border-[#bcead5] bg-[#d9f5e8] px-4 py-1.5 text-xs font-semibold text-[#066d4f]">
+            <span className="inline-flex items-center rounded-full border border-[#c3dcf8] bg-[#e2effe] px-4 py-1.5 text-xs font-semibold text-[#0b4a8b]">
               {badge}
             </span>
 
-            <h1 className="mt-5 font-display text-3xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.12] tracking-tight text-[#10241d]">
+            <h1 className="mt-5 font-display text-3xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.12] tracking-tight text-[#0f2238]">
               {leadWords}{" "}
-              <span className="text-[#067a58]">{accentWords}</span>
+              <span className="text-[#0b4a8b]">{accentWords}</span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-[15px] sm:text-base leading-relaxed text-[#4f675f]">
+            <p className="mt-4 max-w-xl text-[15px] sm:text-base leading-relaxed text-[#4f647d]">
               {description}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/booking"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#067a58] hover:bg-[#056046] px-6 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(6,122,88,0.55)] transition-all hover:-translate-y-0.5"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0b4a8b] hover:bg-[#08376b] px-6 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(11,74,139,0.55)] transition-all hover:-translate-y-0.5"
               >
                 <span>{settings?.hero_cta_primary_text || "Book Appointment"}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -106,9 +101,9 @@ export function CareHeroSection() {
                 <button
                   type="button"
                   onClick={() => setActiveVideo(firstVideo)}
-                  className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#cde7da] bg-white hover:bg-[#f4fbf8] px-5 text-sm font-semibold text-[#10241d] shadow-sm transition-all hover:-translate-y-0.5"
+                  className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#cddff4] bg-white hover:bg-[#f2f7fd] px-5 text-sm font-semibold text-[#0f2238] shadow-sm transition-all hover:-translate-y-0.5"
                 >
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e6f7ef] text-[#067a58]">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e7f1fc] text-[#0b4a8b]">
                     <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
                   </span>
                   <span>Watch Our Video</span>
@@ -116,9 +111,9 @@ export function CareHeroSection() {
               ) : (
                 <Link
                   to="/services"
-                  className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#cde7da] bg-white hover:bg-[#f4fbf8] px-5 text-sm font-semibold text-[#10241d] shadow-sm transition-all hover:-translate-y-0.5"
+                  className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#cddff4] bg-white hover:bg-[#f2f7fd] px-5 text-sm font-semibold text-[#0f2238] shadow-sm transition-all hover:-translate-y-0.5"
                 >
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e6f7ef] text-[#067a58]">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e7f1fc] text-[#0b4a8b]">
                     <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
                   </span>
                   <span>Explore Services</span>
@@ -129,14 +124,13 @@ export function CareHeroSection() {
 
           {/* Right Nurse Cutout + Decorative Script */}
           <div className="lg:col-span-6 relative flex items-end justify-center lg:justify-end min-h-[340px] sm:min-h-[410px] lg:min-h-[460px]">
-            {/* Top-Right Handwritten Doodle & Script matching screenshot */}
             <div className="hidden sm:flex flex-col items-start absolute top-2 right-0 lg:right-2 z-20 pointer-events-none select-none">
               <svg
                 width="92"
                 height="32"
                 viewBox="0 0 92 32"
                 fill="none"
-                className="text-[#164538] -mb-1 ml-2"
+                className="text-[#0c3562] -mb-1 ml-2"
               >
                 <path
                   d="M12 18 C7 12, 13 6, 18 11 C23 6, 29 12, 24 18 L18 24 Z"
@@ -158,7 +152,7 @@ export function CareHeroSection() {
                 />
               </svg>
               <div
-                className="text-[23px] leading-[1.08] font-bold text-[#143b30] -rotate-3"
+                className="text-[23px] leading-[1.08] font-bold text-[#0c3562] -rotate-3"
                 style={{ fontFamily: "var(--font-script, cursive)" }}
               >
                 Better Care
@@ -170,7 +164,7 @@ export function CareHeroSection() {
                 height="14"
                 viewBox="0 0 108 14"
                 fill="none"
-                className="text-[#067a58] mt-1"
+                className="text-[#0b4a8b] mt-1"
               >
                 <path
                   d="M2 8 C34 2, 72 2, 105 9"
@@ -181,23 +175,22 @@ export function CareHeroSection() {
               </svg>
             </div>
 
-            {/* Organic Soft White-Mint Oval Backdrop directly behind the Nurse */}
             <div
               aria-hidden
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 lg:left-auto lg:right-8 lg:translate-x-0 h-[86%] w-[86%] max-w-[420px] rounded-[46%_54%_38%_62%/52%_44%_56%_48%] bg-gradient-to-b from-white/55 to-[#5cd4a6]/30 blur-[1px]"
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 lg:left-auto lg:right-8 lg:translate-x-0 h-[86%] w-[86%] max-w-[420px] rounded-[46%_54%_38%_62%/52%_44%_56%_48%] bg-gradient-to-b from-white/60 to-[#5ea7f0]/30 blur-[1px]"
             />
 
             <img
               src="/assets/redesign/hero-nurse-cutout.png"
               alt="Smiling Registered Nurse — Srikrishna Seva Niketan"
-              className="relative z-10 max-h-[380px] sm:max-h-[430px] lg:max-h-[465px] w-auto object-contain object-bottom drop-shadow-[0_22px_34px_rgba(6,85,61,0.18)]"
+              className="relative z-10 max-h-[380px] sm:max-h-[430px] lg:max-h-[465px] w-auto object-contain object-bottom drop-shadow-[0_22px_34px_rgba(11,74,139,0.18)]"
             />
           </div>
         </div>
       </div>
 
       {/* Bottom Trust Strip */}
-      <div className="relative z-10 border-t border-[#c9ecda] bg-gradient-to-r from-[#d9f5e7]/85 via-[#c5efdc]/85 to-[#aee6cd]/85 backdrop-blur-sm">
+      <div className="relative z-10 border-t border-[#cde1f6] bg-gradient-to-r from-[#e3effd]/90 via-[#d2e6fc]/90 to-[#bedbfb]/90 backdrop-blur-sm">
         <div className="container-x py-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
             {TRUST_HIGHLIGHTS.map((item) => {
@@ -205,9 +198,9 @@ export function CareHeroSection() {
               return (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3 text-[#10241d]"
+                  className="flex items-center gap-3 text-[#0f2238]"
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/85 text-[#067a58] shadow-xs">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/90 text-[#0b4a8b] shadow-xs">
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="text-xs sm:text-sm font-semibold leading-snug">

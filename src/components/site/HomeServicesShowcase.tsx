@@ -9,7 +9,8 @@ import {
   ShieldPlus,
   Stethoscope,
 } from "lucide-react";
-import { categoriesQ } from "@/lib/api/queries";
+import { categoriesQ, settingsQ } from "@/lib/api/queries";
+import { imgUrl } from "@/lib/utils";
 
 const FALLBACK_SERVICES = [
   {
@@ -69,6 +70,7 @@ function resolveServiceRouteAndIcon(name: string, slug?: string | null) {
 
 export function HomeServicesShowcase() {
   const { data } = useQuery(categoriesQ({ limit: 8 }));
+  const { data: settings } = useQuery(settingsQ());
   const cats = data?.items ?? [];
 
   const serviceCards =
@@ -87,40 +89,41 @@ export function HomeServicesShowcase() {
         })
       : FALLBACK_SERVICES;
 
+  const customPhoto = imgUrl(settings?.commitment_image);
+
   return (
     <section className="bg-white py-16 lg:py-20">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-          {/* Left Featured Nurse Card */}
-          <div className="lg:col-span-5 relative overflow-hidden rounded-3xl border border-[#e1efe8] min-h-[340px] shadow-[0_16px_40px_-18px_rgba(6,122,88,0.2)]">
+          {/* Left Featured Nurse Card — Full Balanced Aspect (No Side Cropping) */}
+          <div className="lg:col-span-5 relative overflow-hidden rounded-3xl border border-[#dce8f6] bg-[#f2f7fd] aspect-[4/3] sm:aspect-[5/4] lg:aspect-auto lg:min-h-[420px] shadow-[0_16px_40px_-18px_rgba(11,74,139,0.22)]">
             <img
-              src="/assets/redesign/services-nurse.jpg"
+              src={customPhoto || "/assets/nurse-hero-mobile-3.webp"}
               alt="Compassionate Home Nurse"
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-cover object-center"
             />
-            {/* Floating White Glass Badge matching CareWell reference */}
-            <div className="absolute top-6 right-6 rounded-2xl bg-white/95 backdrop-blur-md px-4 py-3 shadow-lg border border-[#e2f2ea] flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e7f8f0] text-[#067a58]">
+            <div className="absolute top-5 right-5 rounded-2xl bg-white/95 backdrop-blur-md px-4 py-3 shadow-lg border border-[#dce8f6] flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e7f1fc] text-[#0b4a8b]">
                 <Heart className="h-4 w-4 fill-current" />
               </span>
               <div className="leading-tight">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#067a58]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#0b4a8b]">
                   Compassionate
                 </div>
-                <div className="text-xs font-semibold text-[#10241d]">
+                <div className="text-xs font-semibold text-[#0f2238]">
                   Care Always
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Soft Mint Panel with 6 Service Cards */}
-          <div className="lg:col-span-7 rounded-3xl border border-[#dff2e8] bg-[#f1faf6] p-6 sm:p-8 lg:p-9 flex flex-col justify-center">
-            <h2 className="font-display text-2xl sm:text-[30px] font-extrabold text-[#10241d]">
+          {/* Right Soft Ice-Blue Panel with 6 Service Cards */}
+          <div className="lg:col-span-7 rounded-3xl border border-[#d9e7f7] bg-[#f1f6fd] p-6 sm:p-8 lg:p-9 flex flex-col justify-center">
+            <h2 className="font-display text-2xl sm:text-[30px] font-extrabold text-[#0f2238]">
               Comprehensive{" "}
-              <span className="text-[#067a58]">Nursing Services</span>
+              <span className="text-[#0b4a8b]">Nursing Services</span>
             </h2>
-            <p className="mt-2 text-sm text-[#526861] max-w-2xl">
+            <p className="mt-2 text-sm text-[#4f647d] max-w-2xl">
               We offer a wide range of home healthcare services tailored to your
               family&apos;s needs — from daily nursing visits to full ICU setup.
             </p>
@@ -132,15 +135,15 @@ export function HomeServicesShowcase() {
                   <Link
                     key={item.title}
                     to={item.to}
-                    className="group rounded-2xl border border-[#e2f0e8] bg-white p-4 shadow-[0_6px_20px_-12px_rgba(6,122,88,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9edcc0] hover:shadow-md"
+                    className="group rounded-2xl border border-[#dce8f6] bg-white p-4 shadow-[0_6px_20px_-12px_rgba(11,74,139,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8bbaf0] hover:shadow-md"
                   >
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e7f8f0] text-[#067a58] group-hover:bg-[#067a58] group-hover:text-white transition-colors">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e7f1fc] text-[#0b4a8b] group-hover:bg-[#0b4a8b] group-hover:text-white transition-colors">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-3.5 text-sm font-bold text-[#10241d] leading-snug">
+                    <h3 className="mt-3.5 text-sm font-bold text-[#0f2238] leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs text-[#607770] leading-relaxed">
+                    <p className="mt-1 text-xs text-[#576b82] leading-relaxed">
                       {item.description}
                     </p>
                   </Link>
