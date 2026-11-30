@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   HeartHandshake,
   Play,
@@ -67,35 +70,104 @@ const DEFAULT_HERO_SLIDES: HeroSlideItem[] = [
   },
   {
     id: "slide-3",
-    badge: "Compassionate Senior Support",
-    headline: "Dedicated Elderly Care for Complete Peace",
+    badge: "Verified Female & Male Nurses",
+    headline: "Skilled Nursing Support at Your Doorstep",
     description:
-      "Warm, vetted care attendants and nurses helping seniors with daily mobility, medication schedules, vitals tracking, and companionship.",
-    scriptTop: "Gentle Hands",
-    scriptBottom: "Every Day",
-    ctaText: "Book Elderly Care",
-    ctaLink: "/elderly-care",
-    image: "/assets/nurse-hero-mobile-3.webp",
-    isCutout: false,
+      "Experienced registered nurses for injections, wound care, post-surgical monitoring, catheter care, and round-the-clock recovery assistance.",
+    scriptTop: "Trusted Hands",
+    scriptBottom: "Every Step",
+    ctaText: "Book Nursing Care",
+    ctaLink: "/nursing-care",
+    image: "/assets/redesign/slide-nurse-3-cutout.png",
+    isCutout: true,
   },
   {
     id: "slide-4",
-    badge: "Certified Postnatal Care",
-    headline: "Nurturing Support for Mother & Baby",
+    badge: "Compassionate Senior Support",
+    headline: "Dedicated Elderly Care for Complete Peace",
     description:
-      "Experienced maternity & newborn care nurses supporting smooth postnatal recovery, hygiene, feeding guidance, and overnight baby care.",
-    scriptTop: "Safe Care",
-    scriptBottom: "Happy Families",
-    ctaText: "Book Mother Care",
-    ctaLink: "/mother-baby-care",
-    image: "/assets/nurse-hero-mobile-1.webp",
-    isCutout: false,
+      "Warm, background-checked nurses & caregivers helping seniors with daily vitals, medication schedules, mobility, and respectful companionship.",
+    scriptTop: "Gentle Care",
+    scriptBottom: "Always There",
+    ctaText: "Book Elderly Care",
+    ctaLink: "/elderly-care",
+    image: "/assets/redesign/slide-nurse-4-cutout.png",
+    isCutout: true,
   },
 ];
 
-const SLIDE_INTERVAL_MS = 6000;
+// Distinct organic SVG path & blob geometries per slide — smoothly morph on slide transition
+const SHAPE_VARIANTS = [
+  {
+    wave1:
+      "M780 620 C760 460, 845 310, 1020 265 C1190 222, 1340 140, 1440 60 L1440 620 Z",
+    wave2:
+      "M950 620 C990 480, 1140 390, 1320 400 C1380 404, 1420 385, 1440 365 L1440 620 Z",
+    blob:
+      "M1210 560 C1230 485, 1315 445, 1390 470 C1435 485, 1465 545, 1440 620 L1190 620 Z",
+    topCx: 110,
+    topCy: 80,
+    topR: 190,
+    orbCx: 830,
+    orbCy: 140,
+    orbR: 48,
+    backdropRadius: "46% 54% 38% 62% / 52% 44% 56% 48%",
+    backdropRotate: 0,
+  },
+  {
+    wave1:
+      "M710 620 C735 420, 910 340, 1070 220 C1210 115, 1340 90, 1440 120 L1440 620 Z",
+    wave2:
+      "M890 620 C960 510, 1085 435, 1265 445 C1355 450, 1410 410, 1440 330 L1440 620 Z",
+    blob:
+      "M1140 620 C1165 510, 1275 460, 1365 495 C1425 518, 1455 570, 1440 620 Z",
+    topCx: 185,
+    topCy: 115,
+    topR: 215,
+    orbCx: 760,
+    orbCy: 220,
+    orbR: 62,
+    backdropRadius: "58% 42% 52% 48% / 40% 58% 42% 60%",
+    backdropRotate: 8,
+  },
+  {
+    wave1:
+      "M820 620 C795 485, 865 265, 1060 245 C1240 225, 1355 170, 1440 45 L1440 620 Z",
+    wave2:
+      "M990 620 C1015 445, 1175 350, 1340 375 C1395 385, 1425 360, 1440 310 L1440 620 Z",
+    blob:
+      "M1240 620 C1245 505, 1325 430, 1405 460 C1450 478, 1465 550, 1440 620 Z",
+    topCx: 95,
+    topCy: 150,
+    topR: 175,
+    orbCx: 895,
+    orbCy: 105,
+    orbR: 54,
+    backdropRadius: "40% 60% 45% 55% / 56% 42% 58% 44%",
+    backdropRotate: -6,
+  },
+  {
+    wave1:
+      "M745 620 C765 450, 895 290, 1085 280 C1255 270, 1360 190, 1440 90 L1440 620 Z",
+    wave2:
+      "M915 620 C975 490, 1125 415, 1295 425 C1375 430, 1420 400, 1440 350 L1440 620 Z",
+    blob:
+      "M1175 620 C1195 495, 1295 450, 1385 480 C1440 500, 1460 560, 1440 620 Z",
+    topCx: 145,
+    topCy: 65,
+    topR: 205,
+    orbCx: 805,
+    orbCy: 175,
+    orbR: 44,
+    backdropRadius: "52% 48% 60% 40% / 44% 52% 48% 56%",
+    backdropRotate: 5,
+  },
+];
+
+const SLIDE_INTERVAL_MS = 5500;
 
 export function CareHeroSection() {
+  const heroRef = useRef<HTMLElement | null>(null);
   const { data: settings } = useQuery(settingsQ());
   const { data: videosData } = useQuery(videosQ({ limit: 4 }));
   const isMobile = useIsMobile();
@@ -103,6 +175,15 @@ export function CareHeroSection() {
   const [activeVideo, setActiveVideo] = useState<Video | null>(null);
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  // Scroll-linked subtle parallax on SVG waves & portrait
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const shapeScrollY = useTransform(scrollYProgress, [0, 1], [0, 55]);
+  const shapeScrollX = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const nurseScrollY = useTransform(scrollYProgress, [0, 1], [0, 26]);
 
   const firstVideo = videosData?.items?.[0] ?? null;
 
@@ -115,7 +196,6 @@ export function CareHeroSection() {
     const baseCta =
       settings?.hero_cta_primary_text || DEFAULT_HERO_SLIDES[0].ctaText;
 
-    // 1. Custom structured slides from Admin Panel (`home_hero.slides`)
     const configuredSlides = settings?.home_hero?.slides ?? [];
     if (configuredSlides.length > 0) {
       return configuredSlides.map((s, idx) => {
@@ -128,20 +208,21 @@ export function CareHeroSection() {
         return {
           id: `custom-slide-${idx}`,
           badge: idx === 0 ? baseBadge : fallback.badge,
-          headline: s.title?.trim() || (idx === 0 ? baseHeadline : fallback.headline),
+          headline:
+            s.title?.trim() || (idx === 0 ? baseHeadline : fallback.headline),
           description:
             s.subtitle?.trim() || (idx === 0 ? baseDesc : fallback.description),
           scriptTop: fallback.scriptTop,
           scriptBottom: fallback.scriptBottom,
-          ctaText: s.button_text?.trim() || (idx === 0 ? baseCta : fallback.ctaText),
+          ctaText:
+            s.button_text?.trim() || (idx === 0 ? baseCta : fallback.ctaText),
           ctaLink: s.button_link?.trim() || fallback.ctaLink,
           image: img,
-          isCutout: false,
+          isCutout: !imgUrl(s.image_desktop) && !imgUrl(s.image_mobile),
         };
       });
     }
 
-    // 2. Uploaded image list in Admin Panel (`home_hero.slider_images`)
     const desktopImgs = settings?.home_hero?.slider_images ?? [];
     const mobileImgs = settings?.home_hero?.slider_images_mobile ?? [];
     const chosenAssets =
@@ -162,7 +243,6 @@ export function CareHeroSection() {
       });
     }
 
-    // 3. Built-in default slides (keeping slide 1 text synced with Admin headline/description)
     return DEFAULT_HERO_SLIDES.map((s, idx) =>
       idx === 0
         ? {
@@ -178,13 +258,10 @@ export function CareHeroSection() {
 
   const safeIndex = current % slides.length;
   const active = slides[safeIndex];
+  const activeShape = SHAPE_VARIANTS[safeIndex % SHAPE_VARIANTS.length];
 
   const goNext = useCallback(() => {
     setCurrent((prev) => (prev + 1) % slides.length);
-  }, [slides.length]);
-
-  const goPrev = useCallback(() => {
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
 
   useEffect(() => {
@@ -200,12 +277,14 @@ export function CareHeroSection() {
 
   return (
     <section
+      ref={heroRef}
       className="relative overflow-hidden bg-gradient-to-br from-[#f3f8ff] via-[#e7f1fe] to-[#d5e7fc]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Animated Organic SVG Background Shapes */}
-      <svg
+      {/* Animated + Scroll-Reactive Organic SVG Background Shapes */}
+      <motion.svg
+        style={{ y: shapeScrollY, x: shapeScrollX }}
         className="pointer-events-none absolute inset-0 h-full w-full"
         viewBox="0 0 1440 620"
         preserveAspectRatio="xMidYMid slice"
@@ -213,40 +292,53 @@ export function CareHeroSection() {
       >
         <defs>
           <linearGradient id="heroBlueBlobGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#72b6f6" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#1668b8" stopOpacity="0.34" />
+            <stop offset="0%" stopColor="#72b6f6" stopOpacity="0.50" />
+            <stop offset="100%" stopColor="#1668b8" stopOpacity="0.35" />
           </linearGradient>
         </defs>
+
         <motion.circle
-          cx="110"
-          cy="80"
-          r="190"
           fill="#c7e0fc"
           fillOpacity="0.55"
-          animate={{ scale: [1, 1.07, 1], x: [0, 12, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          animate={{
+            cx: activeShape.topCx,
+            cy: activeShape.topCy,
+            r: activeShape.topR,
+          }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
         />
+
+        <motion.circle
+          fill="#93c5fd"
+          fillOpacity="0.40"
+          animate={{
+            cx: activeShape.orbCx,
+            cy: activeShape.orbCy,
+            r: activeShape.orbR,
+          }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+        />
+
         <motion.path
-          d="M780 620 C760 460, 845 310, 1020 265 C1190 222, 1340 140, 1440 60 L1440 620 Z"
           fill="url(#heroBlueBlobGrad)"
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ d: activeShape.wave1 }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
         />
+
         <motion.path
-          d="M950 620 C990 480, 1140 390, 1320 400 C1380 404, 1420 385, 1440 365 L1440 620 Z"
           fill="#2d83d6"
           fillOpacity="0.32"
-          animate={{ x: [0, -10, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ d: activeShape.wave2 }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
         />
+
         <motion.path
-          d="M1210 560 C1230 485, 1315 445, 1390 470 C1435 485, 1465 545, 1440 620 L1190 620 Z"
           fill="#0b4a8b"
           fillOpacity="0.30"
-          animate={{ scale: [1, 1.05, 1] }}
-          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ d: activeShape.blob }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
         />
-      </svg>
+      </motion.svg>
 
       <div className="container-x relative z-10 pt-10 lg:pt-14">
         <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -329,45 +421,27 @@ export function CareHeroSection() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Slider Controls & Animated Progress Pills */}
+            {/* Clean Slide Progress Pills (No Left/Right Arrow Buttons) */}
             {slides.length > 1 && (
-              <div className="mt-8 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous hero slide"
-                  className="grid h-8 w-8 place-items-center rounded-full border border-[#c8ddf5] bg-white/85 text-[#0f2238] hover:bg-[#0b4a8b] hover:text-white hover:border-[#0b4a8b] transition-colors"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <div className="flex items-center gap-1.5">
-                  {slides.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setCurrent(idx)}
-                      aria-label={`Go to slide ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        idx === safeIndex
-                          ? "w-7 bg-[#0b4a8b]"
-                          : "w-2 bg-[#b5d0ef] hover:bg-[#7fb1e8]"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next hero slide"
-                  className="grid h-8 w-8 place-items-center rounded-full border border-[#c8ddf5] bg-white/85 text-[#0f2238] hover:bg-[#0b4a8b] hover:text-white hover:border-[#0b4a8b] transition-colors"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
+              <div className="mt-8 flex items-center gap-2">
+                {slides.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setCurrent(idx)}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === safeIndex
+                        ? "w-8 bg-[#0b4a8b]"
+                        : "w-2 bg-[#b5d0ef] hover:bg-[#7fb1e8]"
+                    }`}
+                  />
+                ))}
               </div>
             )}
           </div>
 
-          {/* Right Animated Nurse Visual + Organic SVG Shapes + Handwritten Script */}
+          {/* Right Transparent Nurse Cutouts Over Morphing Organic Blob */}
           <div className="lg:col-span-6 relative flex items-end justify-center lg:justify-end min-h-[340px] sm:min-h-[410px] lg:min-h-[465px]">
             <AnimatePresence mode="wait">
               <motion.div
@@ -432,44 +506,33 @@ export function CareHeroSection() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Animated Organic Soft Blue Blob Behind Visual */}
+            {/* Morphing Soft Blue Backdrop Shape behind Nurse Cutout */}
             <motion.div
               aria-hidden
+              style={{ y: nurseScrollY }}
               animate={{
-                borderRadius: [
-                  "46% 54% 38% 62% / 52% 44% 56% 48%",
-                  "54% 46% 48% 52% / 44% 56% 44% 56%",
-                  "46% 54% 38% 62% / 52% 44% 56% 48%",
-                ],
+                borderRadius: activeShape.backdropRadius,
+                rotate: activeShape.backdropRotate,
               }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-2 left-1/2 -translate-x-1/2 lg:left-auto lg:right-8 lg:translate-x-0 h-[84%] w-[86%] max-w-[420px] bg-gradient-to-b from-white/65 to-[#5ea7f0]/32 blur-[1px]"
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute bottom-2 left-1/2 -translate-x-1/2 lg:left-auto lg:right-8 lg:translate-x-0 h-[84%] w-[86%] max-w-[430px] bg-gradient-to-b from-white/70 to-[#5ea7f0]/34 blur-[1px]"
             />
 
             <AnimatePresence mode="wait">
               <motion.div
                 key={`img-${active.id}`}
-                initial={{ opacity: 0, scale: 0.94, x: 24 }}
+                style={{ y: nurseScrollY }}
+                initial={{ opacity: 0, scale: 0.93, x: 26 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
-                exit={{ opacity: 0, scale: 0.96, x: -20 }}
+                exit={{ opacity: 0, scale: 0.96, x: -22 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 flex items-end justify-center w-full"
               >
-                {active.isCutout ? (
-                  <img
-                    src={active.image}
-                    alt={active.headline}
-                    className="max-h-[380px] sm:max-h-[430px] lg:max-h-[465px] w-auto object-contain object-bottom drop-shadow-[0_22px_34px_rgba(11,74,139,0.2)]"
-                  />
-                ) : (
-                  <div className="mb-5 w-[310px] sm:w-[370px] lg:w-[410px] aspect-[5/4] overflow-hidden rounded-[44%_56%_48%_52%/48%_44%_56%_52%] border-4 border-white/85 shadow-[0_24px_48px_-16px_rgba(11,74,139,0.32)] bg-[#e7f1fc]">
-                    <img
-                      src={active.image}
-                      alt={active.headline}
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                )}
+                <img
+                  src={active.image}
+                  alt={active.headline}
+                  className="max-h-[380px] sm:max-h-[430px] lg:max-h-[465px] w-auto object-contain object-bottom drop-shadow-[0_22px_34px_rgba(11,74,139,0.2)]"
+                />
               </motion.div>
             </AnimatePresence>
           </div>
