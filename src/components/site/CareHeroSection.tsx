@@ -531,6 +531,8 @@ export function CareHeroSection() {
                 <img
                   src={active.image}
                   alt={active.headline}
+                  loading="eager"
+                  fetchPriority="high"
                   className="max-h-[380px] sm:max-h-[430px] lg:max-h-[465px] w-auto object-contain object-bottom drop-shadow-[0_22px_34px_rgba(11,74,139,0.2)]"
                 />
               </motion.div>
